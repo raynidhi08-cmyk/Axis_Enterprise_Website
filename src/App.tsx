@@ -5,7 +5,7 @@ type Product = {
   name: string
   description: string
   detail: string
-  kind: 'brush' | 'roller' | 'refill'
+  kind: 'brush' | 'roller' | 'wirebrush'
   variant?: 'premium' | 'black-line' | 'yellow-line'
   sizes?: string[]
   photo?: string
@@ -96,18 +96,13 @@ const rollerProducts: Product[] = [
   },
 ]
 
-const refillProducts: Product[] = [
+const wirebrushProducts: Product[] = [
   {
-    name: 'Axis Paint Roller Refill',
+    name: 'Axis Wirebrush',
     description:
-      'A replacement roller sleeve recommended for emulsion, wall paint and other water-based paints.',
-    detail: 'Ask us about widths and compatible frames',
-    kind: 'refill',
-    photo: '/products/01_refill-packaging-front-back.jpg',
-    secondaryPhoto: {
-      src: '/products/02_9-inch-wrapped-roller-on-frame.jpg',
-      caption: 'Wrapped refill shown on a frame. Confirm which items are included in each refill pack when enquiring.',
-    },
+      'A sturdy wire brush for removing rust, paint and surface debris before preparation or repainting.',
+    detail: 'For surface cleaning and preparation',
+    kind: 'wirebrush',
   },
 ]
 
@@ -202,11 +197,13 @@ function ProductArtwork({ kind }: { kind: Product['kind'] }) {
     )
   }
 
-  if (kind === 'refill') {
+  if (kind === 'wirebrush') {
     return (
-      <svg className="tool-art refill-art" viewBox="0 0 240 180" role="img" aria-label="Roller refill illustration">
-        <path className="roller-sleeve refill-sleeve" d="M56 59h128v62H56z" />
-        <path className="roller-texture" d="M69 68h102M69 80h102M69 92h102M69 104h102M69 116h102" />
+      <svg className="tool-art wirebrush-art" viewBox="0 0 240 180" role="img" aria-label="Wirebrush illustration">
+        <path className="wirebrush-bristles" d="M58 66h94v64H58z" />
+        <path className="wirebrush-ferrule" d="M148 78h23v40h-23z" />
+        <path className="wirebrush-handle" d="M168 88h48v20h-48z" />
+        <path className="wirebrush-lines" d="M66 74v48m10-48v48m10-48v48m10-48v48m10-48v48m10-48v48m10-48v48m10-48v48" />
       </svg>
     )
   }
@@ -236,7 +233,7 @@ function ProductCard({ product }: { product: Product }) {
       </div>
       {product.secondaryPhoto && (
         <figure className="secondary-product-photo">
-          <img src={product.secondaryPhoto.src} alt="Wrapped roller refill shown mounted on a frame" loading="lazy" />
+          <img src={product.secondaryPhoto.src} alt={product.name} loading="lazy" />
           <figcaption>{product.secondaryPhoto.caption}</figcaption>
         </figure>
       )}
@@ -324,22 +321,26 @@ function App() {
           <a href="#what-we-do" onClick={closeMenu}>What we do</a>
           <a href="#paint-brushes" onClick={closeMenu}>Brushes</a>
           <a href="#paint-rollers" onClick={closeMenu}>Rollers</a>
-          <a href="#roller-refills" onClick={closeMenu}>Refills</a>
+          <a href="#wirebrush" onClick={closeMenu}>Wirebrush</a>
           <a className="nav-contact" href="#contact" onClick={closeMenu}>Enquire <ArrowIcon /></a>
         </nav>
       </header>
 
       <main>
         <section className="hero" id="home">
-          <div className="hero-shade" />
           <div className="hero-content">
-            <p className="eyebrow hero-eyebrow"><span /> Axis Enterprise product catalogue</p>
-            <h1>The right tools<br />for <em>every fresh coat.</em></h1>
+            <p className="eyebrow hero-eyebrow"><span /> Axis Brushes</p>
+            <h1>Painting tools,<br /><em>made with purpose.</em></h1>
             <p className="hero-copy">
-              Browse Axis paint brushes, paint rollers and roller refills. We welcome wholesale
-              enquiries across India and export enquiries from Dubai (UAE), Thailand, Sri Lanka
-              and Australia.
+              Manufacturer of high-quality paint brushes, paint rollers and wirebrushes for homes,
+              dealers and wholesale customers.
             </p>
+            <ul className="hero-features" aria-label="Product benefits">
+              <li>Excellent<br />Paint Coverage</li>
+              <li>Durable<br />Build</li>
+              <li>Ergonomic<br />Handle Design</li>
+              <li>Consistent<br />Performance</li>
+            </ul>
             <div className="hero-actions">
               <a className="button button-coral" href={enquiryLink('wholesale pricing')} target="_blank" rel="noreferrer">
                 Request Wholesale Pricing <ArrowIcon />
@@ -349,13 +350,6 @@ function App() {
               </a>
             </div>
           </div>
-          <div className="hero-caption">
-            <a href="#paint-brushes">Paint brushes</a>
-            <span>•</span>
-            <a href="#paint-rollers">Paint rollers</a>
-            <span>•</span>
-            <a href="#roller-refills">Roller refills</a>
-          </div>
         </section>
 
         <section className="trust-strip" aria-label="Axis product categories">
@@ -363,7 +357,7 @@ function App() {
           <span className="trust-divider" />
           <p>Paint rollers</p>
           <span className="trust-divider" />
-          <p>Roller refills</p>
+          <p>Wirebrush</p>
           <span className="trust-divider" />
           <p>Wholesale & export enquiries</p>
         </section>
@@ -374,18 +368,18 @@ function App() {
             <h2>Painting tools,<br /><em>made with purpose.</em></h2>
             <p>
               Axis Brushes is a manufacturer of painting tools. Our paint brushes are made in
-              Siliguri, India, and our range includes paint brushes, rollers and roller refills
-              for homes, dealers and wholesale customers.
+              Siliguri, India, and our range includes paint brushes, rollers and other painting
+              tools for homes, dealers and wholesale customers.
             </p>
             <span className="origin-note">Made in Siliguri, India</span>
           </div>
           <div className="about-photo">
             <img
-              src="/products/05_srt-mix-white-bristle-brush.jpg"
-              alt="Axis white SRT mix bristle paint brush"
+              src="/products/axis-complete-painting-tools.jpeg"
+              alt="Axis Brushes painting tools, including paint rollers and brushes"
               loading="lazy"
             />
-            <span>Axis Brushes · Siliguri, India</span>
+            <span>Complete painting tools · Axis Brushes</span>
           </div>
         </section>
 
@@ -430,10 +424,10 @@ function App() {
             ]}
           />
           <ProductSection
-            id="roller-refills"
-            title="Roller Refills"
-            intro="Find a replacement sleeve for your next painting project. Contact us to enquire about sizes and compatible frames."
-            products={refillProducts}
+            id="wirebrush"
+            title="Wirebrush"
+            intro="Explore Axis wirebrushes for removing rust, paint and surface debris during preparation."
+            products={wirebrushProducts}
           />
         </div>
 

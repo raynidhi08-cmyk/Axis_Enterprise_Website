@@ -100,28 +100,28 @@
 
 .hero {
   align-items: center;
-  background-color: #1d2c2a;
-  background-image: url('/products/03_premium-black-white-bristle-truecare.jpg');
-  background-position: right 5% center;
+  background-color: #f7eee5;
+  background-image: url('/products/axis-home-hero.jpeg');
+  background-position: center;
   background-repeat: no-repeat;
-  background-size: auto 100%;
-  color: #fff;
+  background-size: cover;
+  color: #243b32;
   display: flex;
   min-height: min(720px, 88vh);
-  padding: 112px clamp(24px, 12.5vw, 200px) 90px;
+  overflow: hidden;
+  padding: 64px clamp(24px, 8vw, 120px);
   position: relative;
 }
 
-.hero-shade {
-  background:
-    linear-gradient(90deg, rgba(15, 31, 31, .96) 0%, rgba(15, 31, 31, .86) 37%, rgba(15, 31, 31, .62) 57%, rgba(15, 31, 31, .08) 88%),
-    linear-gradient(0deg, rgba(13, 26, 26, .34), transparent 50%);
+.hero::before {
+  background: linear-gradient(90deg, rgba(248, 239, 230, .99) 0%, rgba(248, 239, 230, .97) 36%, rgba(248, 239, 230, .92) 43%, rgba(248, 239, 230, 0) 58%);
+  content: '';
   inset: 0;
   position: absolute;
 }
 
 .hero-content {
-  max-width: 690px;
+  max-width: 560px;
   position: relative;
   z-index: 1;
 }
@@ -146,7 +146,8 @@
 }
 
 .hero-eyebrow {
-  color: #e8d8c8;
+  color: #566a5d;
+  letter-spacing: 3px;
 }
 
 h1,
@@ -157,12 +158,12 @@ p {
 }
 
 .hero h1 {
-  color: #fff;
-  font-size: clamp(48px, 6.2vw, 88px);
+  color: #18372a;
+  font-size: clamp(42px, 4.7vw, 64px);
   font-weight: 500;
-  letter-spacing: -3.4px;
-  line-height: .99;
-  margin: 0 0 24px;
+  letter-spacing: -2.6px;
+  line-height: 1.03;
+  margin: 0 0 20px;
 }
 
 h1 em,
@@ -172,11 +173,44 @@ h2 em {
   font-weight: 400;
 }
 
+.hero h1 em {
+  color: #812e36;
+}
+
 .hero-copy {
-  color: rgba(255, 255, 255, .86);
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 520px;
+  color: #37473e;
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.7;
+  margin: 0;
+  max-width: 490px;
+}
+
+.hero-features {
+  border-top: 1px solid rgba(47, 62, 52, .28);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 14px 0 0;
+}
+
+.hero-features li {
+  border-right: 1px solid rgba(47, 62, 52, .23);
+  color: #35443b;
+  font-size: clamp(9px, .8vw, 11px);
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 0 8px;
+  text-align: center;
+}
+
+.hero-features li:first-child {
+  padding-left: 0;
+}
+
+.hero-features li:last-child {
+  border-right: 0;
+  padding-right: 0;
 }
 
 .hero-actions {
@@ -184,7 +218,7 @@ h2 em {
   display: flex;
   flex-wrap: wrap;
   gap: 22px;
-  margin-top: 30px;
+  margin-top: 26px;
 }
 
 .button {
@@ -216,35 +250,13 @@ h2 em {
 
 .text-link {
   align-items: center;
-  color: #fff;
+  color: #30453b;
   display: inline-flex;
   font-size: 11px;
   font-weight: 600;
   gap: 10px;
   letter-spacing: .55px;
   text-decoration: none;
-}
-
-.hero-caption {
-  align-items: center;
-  bottom: 30px;
-  color: rgba(255, 255, 255, .8);
-  display: flex;
-  font-size: 9px;
-  gap: 10px;
-  letter-spacing: 1px;
-  position: absolute;
-  right: clamp(24px, 7.7vw, 124px);
-  text-transform: uppercase;
-}
-
-.hero-caption a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.hero-caption a:hover {
-  color: #e3a18a;
 }
 
 .trust-strip {
@@ -349,7 +361,7 @@ h2 em {
   background: radial-gradient(ellipse at 50% 45%, #e9eee8 0, #e5ebe5 47%, #dce5df 100%);
 }
 
-.product-artwork-refill {
+.product-artwork-wirebrush {
   background: radial-gradient(ellipse at 50% 45%, #ece9df 0, #e6e2d7 48%, #ddd9ce 100%);
 }
 
@@ -500,9 +512,29 @@ h2 em {
   stroke-width: 2;
 }
 
-.refill-sleeve {
-  fill: #eee8dd;
-  stroke-dasharray: 4 3;
+.wirebrush-bristles {
+  fill: #bfc4c1;
+  stroke: #52625d;
+  stroke-width: 2;
+}
+
+.wirebrush-ferrule {
+  fill: #aab1ad;
+  stroke: #52625d;
+  stroke-width: 2;
+}
+
+.wirebrush-handle {
+  fill: #263a35;
+  stroke: #172321;
+  stroke-width: 2;
+}
+
+.wirebrush-lines {
+  fill: none;
+  stroke: #edf0ee;
+  stroke-linecap: round;
+  stroke-width: 2;
 }
 
 .product-info {
@@ -621,23 +653,30 @@ h2 em {
 
 .about-photo {
   align-items: center;
-  background: #fff;
+  aspect-ratio: 16 / 10;
+  background: #f7f3ed;
+  border: 1px solid rgba(33, 53, 50, .08);
+  border-radius: 6px;
   display: flex;
   justify-content: center;
-  min-height: 330px;
+  min-height: 280px;
+  overflow: hidden;
   position: relative;
+  box-shadow: 0 18px 45px rgba(33, 53, 50, .12);
 }
 
 .about-photo img {
-  height: 330px;
+  height: 100%;
   object-fit: contain;
   width: 100%;
 }
 
 .about-photo span {
-  background: #f7f5f0;
-  bottom: 14px;
-  color: #53615a;
+  background: rgba(247, 245, 240, .94);
+  border: 1px solid rgba(33, 53, 50, .08);
+  border-radius: 3px;
+  bottom: 12px;
+  color: #354940;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: .9px;
@@ -908,8 +947,9 @@ h2 em {
   }
 
   .hero {
-    min-height: 650px;
-    padding-left: 9vw;
+    min-height: 0;
+    padding-left: 6vw;
+    padding-right: 6vw;
   }
 
   .product-grid {
@@ -1014,20 +1054,23 @@ h2 em {
   }
 
   .hero {
+    align-items: flex-start;
     background-position: right bottom;
-    background-size: auto 74%;
-    min-height: 650px;
-    padding: 105px 24px 80px;
+    background-size: auto 58%;
+    min-height: 810px;
+    padding: 36px 22px 265px;
   }
 
-  .hero-shade {
-    background:
-      linear-gradient(90deg, rgba(15, 31, 31, .94), rgba(15, 31, 31, .72)),
-      linear-gradient(0deg, rgba(15, 31, 31, .38), transparent 60%);
+  .hero::before {
+    background: linear-gradient(180deg, rgba(248, 239, 230, .99) 0%, rgba(248, 239, 230, .98) 50%, rgba(248, 239, 230, .84) 63%, rgba(248, 239, 230, 0) 82%);
+  }
+
+  .hero-content {
+    width: 100%;
   }
 
   .hero h1 {
-    font-size: clamp(46px, 12.5vw, 64px);
+    font-size: clamp(38px, 10.2vw, 54px);
     letter-spacing: -2px;
   }
 
@@ -1035,18 +1078,20 @@ h2 em {
     font-size: 13px;
   }
 
+  .hero-features {
+    margin-top: 19px;
+    padding-top: 12px;
+  }
+
+  .hero-features li {
+    font-size: 9px;
+    padding: 0 5px;
+  }
+
   .hero-actions {
     align-items: flex-start;
     flex-direction: column;
     gap: 17px;
-  }
-
-  .hero-caption {
-    bottom: 22px;
-    font-size: 8px;
-    gap: 7px;
-    left: 24px;
-    right: auto;
   }
 
   .trust-strip {
